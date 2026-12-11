@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: java-devops-app
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: java-devops-app
+
+  template:
+    metadata:
+      labels:
+        app: java-devops-app
+
+    spec:
+      containers:
+        - name: java-devops-app
+          image: IMAGE_PLACEHOLDER
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 8080
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 5
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi

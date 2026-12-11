@@ -1,0 +1,11 @@
+target/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+**/tfplan
+*.tfplan
+*.tfvars
+*.tfvars.json
+.env
+*.pem
+*.key
